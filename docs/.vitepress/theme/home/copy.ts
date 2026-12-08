@@ -15,6 +15,16 @@ export interface DemoCopy {
   source: string;
 }
 
+export interface BenchmarksCopy {
+  title: string;
+  median: string;
+  lowerIsBetter: string;
+  unitFrame: string;
+  unitHeap: string;
+  notes: string[];
+  repo: string;
+}
+
 export interface HomeCopy {
   homeLink: string;
   nav: {
@@ -32,6 +42,7 @@ export interface HomeCopy {
   };
   chapter: { lead: string; rest: string };
   demo: DemoCopy;
+  benchmarks: BenchmarksCopy;
   showcase: {
     noteTitle: string;
     note: string;
@@ -89,6 +100,21 @@ const en: HomeCopy = {
       "The demo failed to start. The browser console has the details.",
     note: "* A chat client built with Tessera, compiled to WebAssembly and drawn with WebGPU. The replies are scripted.",
     source: "Demo source",
+  },
+  benchmarks: {
+    title: "Benchmarks",
+    median: "Median",
+    lowerIsBetter: "Lower is better",
+    unitFrame: "µs / frame",
+    unitHeap: "Live heap · KiB",
+    notes: [
+      "* Tested on AMD Ryzen 9 7940HX (Windows x86_64, rustc 1.98.1), 1280×800 pure-CPU headless (no GPU, text-free), 30 × 60 frames.",
+      "* dense_boxes: 192 nested boxes (12×16), 1 row (16 boxes) updated per frame.",
+      "* scroll_list: 6,000-row virtualized list scrolling at 72 px/s.",
+      "* dense_layout: 96 nested rounded cards (12×8), 1 row (8 cards) updated per frame.",
+      "* idle: empty-app steady-state Rust heap baseline (Live Heap KiB only).",
+    ],
+    repo: "Benchmark repo",
   },
   showcase: {
     noteTitle: "How it works",
@@ -174,6 +200,21 @@ const zh: HomeCopy = {
     failedHint: "演示启动失败，详情见浏览器控制台。",
     note: "* 用 Tessera 写的聊天客户端，编译为 WebAssembly，通过 WebGPU 绘制。回复内容是预设的。",
     source: "演示源码",
+  },
+  benchmarks: {
+    title: "性能基准",
+    median: "中位数",
+    lowerIsBetter: "越低越好",
+    unitFrame: "µs / 帧",
+    unitHeap: "稳态堆内存 · KiB",
+    notes: [
+      "* 测试环境：AMD Ryzen 9 7940HX（Windows x86_64，rustc 1.98.1），1280×800 纯 CPU 无头模式（无 GPU、无文本），30 × 60 帧。",
+      "* dense_boxes：192 个嵌套色块（12×16），每帧更新 1 行（16 个）。",
+      "* scroll_list：6,000 行虚拟化列表，以 72 px/s 滚动。",
+      "* dense_layout：96 个嵌套圆角卡片（12×8），每帧更新 1 行（8 个）。",
+      "* idle：空应用稳态 Rust 堆内存基线（仅测 Live Heap KiB）。",
+    ],
+    repo: "基准仓库",
   },
   showcase: {
     noteTitle: "工作方式",
