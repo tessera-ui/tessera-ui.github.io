@@ -5,6 +5,7 @@ import HomeNav from "./HomeNav.vue";
 import HatField from "./HatField.vue";
 import CopyCommand from "./CopyCommand.vue";
 import LiveDemo from "./LiveDemo.vue";
+import Benchmarks from "./Benchmarks.vue";
 import { copies } from "./copy";
 import { DEFAULT_LOCALE, localeByKey } from "../../locales";
 import { data as code } from "./code.data";
@@ -168,6 +169,8 @@ onBeforeUnmount(() => {
         </section>
 
         <LiveDemo :copy="t.demo" />
+
+        <Benchmarks :copy="t.benchmarks" />
 
         <section class="features">
           <component
